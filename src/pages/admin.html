@@ -15,7 +15,14 @@
       const { CMS, initCMS } = window;
       initCMS({
         config: {
-          backend: { name: "test-repo" },
+          backend: {
+  name: "github",
+  repo: "andrekopke/guia-gramado-canela",
+  branch: "main",
+  base_url: "https://api.netlify.com",
+  auth_endpoint: "auth",
+  site_domain: "guiagramadocanela.com.br"
+},
           media_folder: "public/images/uploads",
           public_folder: "/images/uploads",
           load_config_file: false,
