@@ -2,46 +2,16 @@ backend:
   name: github
   repo: andrekopke/guia-gramado-canela-atualizado
   branch: main
-
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
-
-site_url: "https://guiagramadocanela.com.br"
-display_url: "https://guiagramadocanela.com.br"
-
 collections:
-    - name: "posts"
-    label: "Posts do Guia"
-    folder: "src/content/posts"
+    - name: "pages"
+    label: "Páginas"
+    folder: "src/content/pages"
     create: true
     slug: "{{slug}}"
     fields:
-            - {label: "Título do Post", name: "title", widget: "string"}
-            - {label: "Resumo curto", name: "description", widget: "text"}
-            - {label: "Data", name: "pubDate", widget: "datetime"}
-            - {label: "Foto principal", name: "image", widget: "image"}
-            - label: "Categoria Principal"
-        name: "category"
-        widget: "select"
-        options:
-                    - {label: "O que Fazer", value: "o-que-fazer"}
-                    - {label: "Onde Comer", value: "onde-comer"}
-                    - {label: "Onde Ficar", value: "onde-ficar"}
-                    - {label: "Como Chegar", value: "como-chegar"}
-                    - {label: "Com Crianças", value: "com-criancas"}
-                    - {label: "Parques e Atrações", value: "parques"}
-                    - {label: "Quando Ir", value: "quando-ir"}
-                    - {label: "O que Fazer com Chuva", value: "com-chuva"}
-            - label: "Se for Onde Comer, qual tipo?"
-        name: "subcategory"
-        widget: "select"
-        required: false
-        options:
-                    - {label: "Nenhum", value: ""}
-                    - {label: "Fondue", value: "fondue"}
-                    - {label: "Chocolate / Fábrica", value: "chocolate"}
-                    - {label: "Café Colonial", value: "cafe-colonial"}
-                    - {label: "Temáticos", value: "tematicos"}
-            - {label: "Link do Ingresso / Amazon / WhatsApp", name: "link_afiliado", widget: "string", required: false}
-            - {label: "Post Relacionado", name: "related_post", widget: "string", required: false}
-            - {label: "Texto do Post", name: "body", widget: "markdown"}
+            - {label: "Título", name: "title", widget: "string"}
+            - {label: "Conteúdo", name: "body", widget: "markdown"}
