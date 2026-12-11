@@ -4,10 +4,36 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
     <title>Painel - Guia Gramado Canela</title>
   </head>
   <body>
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.18.0/dist/decap-cms.js"></script>
+    <script>
+      const { CMS, initCMS } = window;
+      initCMS({
+        config: {
+          backend: { name: "test-repo" },
+          media_folder: "public/images/uploads",
+          public_folder: "/images/uploads",
+          load_config_file: false,
+          collections: [
+            {
+              name: "pages",
+              label: "Páginas",
+              folder: "src/content/pages",
+              create: true,
+              slug: "{{slug}}",
+              fields: [
+                { label: "Título", name: "title", widget: "string" },
+                { label: "Conteúdo", name: "body", widget: "markdown" }
+              ]
+            }
+          ]
+        }
+      });
+    </script>
   </body>
 </html>
